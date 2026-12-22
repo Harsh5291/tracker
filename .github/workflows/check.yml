@@ -1,0 +1,50 @@
+name: Check Brainpark
+
+on:
+  schedule:
+    - cron: '2-59/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      send_test:
+        description: Only send a test notification
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Send test notification
+        if: ${{ inputs.send_test }}
+        shell: pwsh
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: ./check.ps1 -SendTest
+
+      - name: Check listings
+        if: ${{ !inputs.send_test }}
+        shell: pwsh
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: ./check.ps1 -MaxRent 1300
+
+      - name: Remember what was already reported
+        if: ${{ always() && !inputs.send_test }}
+        run: |
+          git add state.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Update state'
+            git push
+          fi
