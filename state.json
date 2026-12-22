@@ -1,11 +1,5 @@
 {
-  "alerted": [
-    "1ad11eed-690d-11f1-a3ed-02420a0001a1",
-    "1ad12501-690d-11f1-a3ed-02420a0001a1",
-    "1ad1e5de-690d-11f1-a3ed-02420a0001a1",
-    "1ad21a73-690d-11f1-a3ed-02420a0001a1",
-    "1ad26b8b-690d-11f1-a3ed-02420a0001a1"
-  ],
+  "alerted": [],
   "failures": 0,
   "warned": false,
   "month": "2026-12"
