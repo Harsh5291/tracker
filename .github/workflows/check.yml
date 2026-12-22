@@ -36,7 +36,7 @@ jobs:
         shell: pwsh
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-        run: ./check.ps1 -MaxRent 1300
+        run: ./check.ps1 -MaxRent 1400
 
       - name: Remember what was already reported
         if: ${{ always() && !inputs.send_test }}
