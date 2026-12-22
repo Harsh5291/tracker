@@ -1,7 +1,7 @@
 # Alerts when a home at Canvas Living Rotterdam Brainpark becomes available under a price limit.
 # Runs on Windows PowerShell 5.1 and PowerShell 7. Keep this file plain ASCII.
 param(
-    [double]$MaxRent = 1300,        # listed monthly rent, excluding service costs
+    [double]$MaxRent = 1400,        # listed monthly rent, excluding service costs
     [string[]]$SkipTypes = @(),     # e.g. 'Student Apartment' to ignore those homes
     [string]$StateFile = (Join-Path $PSScriptRoot 'state.json'),
     [string]$FeedFile,              # read the listings from a file (for testing)
